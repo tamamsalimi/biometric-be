@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: jdbc:sqlserver://localhost:1433;databaseName=biometric_db;encrypt=false
+    username: sa
+    password: Manulife@123!
+
+  jpa:
+    hibernate:
+      ddl-auto: none   # VERY IMPORTANT
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    validate-migration-naming: true
+    locations: classpath:db/migration
+
+azure:
+  face:
+    endpoint: https://barito-face-api.cognitiveservices.azure.com/
+    key: D0BSC3GfITUMxvh2luGF9wd6K0QB61pV29noEKxyq65cY9nC0VzhJQQJ99CBACYeBjFXJ3w3AAAKACOGcZCO
+    personGroupId: manulife-group
+
+  speech:
+    key: BJdoJEcJvrjPE1JYxvgpjyYiqQb7vXJF8NuvPTLySK8rt2XVT5FVJQQJ99CBACYeBjFXJ3w3AAAYACOGES5a
+    region: eastus
+
+  logging:
+    level:
+      org.flywaydb: DEBUG
